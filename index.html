@@ -1,0 +1,1005 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f3ef">
+<title>Calvin G Tanos — Personal Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #f4f3ef;
+    --black: #171717;
+    --gray: #777770;
+    --line: #d8d7d0;
+    --orange: #e85b3c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--black);
+    font-family: 'Manrope', sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1300px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+nav {
+    padding: 25px 0;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: rgba(244,243,239,.94);
+    backdrop-filter: blur(15px);
+    z-index: 100;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    padding: 110px 0 90px;
+}
+
+.hero-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 45px;
+    gap: 20px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.status {
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 12vw, 155px);
+    font-weight: 800;
+    letter-spacing: -10px;
+    line-height: .9;
+}
+
+.hero h1 span {
+    color: var(--orange);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 500;
+}
+
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 65px;
+    gap: 30px;
+}
+
+.hero-description {
+    max-width: 450px;
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.circle {
+    width: 115px;
+    height: 115px;
+    background: var(--orange);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .4s;
+}
+
+.circle:hover {
+    transform: rotate(-15deg) scale(1.08);
+}
+
+/* PROFILE IMAGE */
+
+.profile-section {
+    margin-bottom: 35px;
+}
+
+.profile-image {
+    height: 540px;
+    background: #dedbd2;
+    overflow: hidden;
+    position: relative;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: grayscale(100%);
+    transition: .7s;
+}
+
+.profile-image:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.03);
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 25px;
+    left: 30px;
+    color: white;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-shadow: 0 1px 5px #333;
+}
+
+/* GENERAL SECTION */
+
+section {
+    padding: 130px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 65px;
+    gap: 20px;
+}
+
+.section-number {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--orange);
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(42px, 7vw, 82px);
+    line-height: 1;
+    letter-spacing: -5px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+}
+
+.about-statement {
+    font-size: clamp(25px, 3vw, 39px);
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -1px;
+}
+
+.about-statement span {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--orange);
+}
+
+.about-text p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 22px;
+}
+
+/* PERSONAL DETAILS */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 0 60px;
+    border-top: 1px solid var(--line);
+}
+
+.detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--line);
+    gap: 15px;
+}
+
+.detail span {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.detail strong {
+    font-size: 14px;
+    text-align: right;
+}
+
+/* PERSONALITY */
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 35px;
+}
+
+.value {
+    border-top: 2px solid var(--black);
+    padding-top: 25px;
+}
+
+.value .number {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.value h3 {
+    font-size: 23px;
+    margin: 35px 0 15px;
+    letter-spacing: -1px;
+}
+
+.value p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* HOBBY */
+
+.hobby-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.hobby-image {
+    height: 430px;
+    overflow: hidden;
+    background: #dedbd2;
+}
+
+.hobby-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.hobby-image:hover img {
+    transform: scale(1.05);
+}
+
+.hobby-content h3 {
+    font-size: clamp(35px,5vw,65px);
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.hobby-content h3 span {
+    color: var(--orange);
+    font-family: 'Playfair Display';
+    font-style: italic;
+}
+
+.hobby-content p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+/* DREAM */
+
+.dream {
+    background: #202c30;
+    color: white;
+    padding: 130px 0;
+}
+
+.dream .section-number {
+    color: #f28b70;
+}
+
+.dream-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.dream h2 {
+    font-size: clamp(45px, 7vw, 90px);
+    line-height: .98;
+    letter-spacing: -5px;
+}
+
+.dream h2 span {
+    color: #f28b70;
+    font-family: 'Playfair Display';
+    font-style: italic;
+}
+
+.dream-text p {
+    color: #c0c8c8;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.dream-label {
+    display: inline-block;
+    border: 1px solid #657478;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #f28b70;
+    font-weight: 800;
+}
+
+/* QUOTE */
+
+.quote {
+    text-align: center;
+    padding: 130px 0;
+}
+
+.quote-mark {
+    font-family: 'Playfair Display';
+    font-size: 80px;
+    color: var(--orange);
+}
+
+.quote h2 {
+    font-family: 'Playfair Display';
+    font-style: italic;
+    font-size: clamp(30px,5vw,60px);
+    font-weight: 500;
+    line-height: 1.4;
+    max-width: 850px;
+    margin: auto;
+}
+
+.quote p {
+    margin-top: 30px;
+    color: var(--gray);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--orange);
+    color: white;
+    padding: 120px 0;
+}
+
+.contact h2 {
+    font-size: clamp(50px,10vw,125px);
+    line-height: .95;
+    letter-spacing: -7px;
+    margin: 35px 0;
+}
+
+.contact h2 span {
+    font-family: 'Playfair Display';
+    font-style: italic;
+    font-weight: 500;
+}
+
+.contact-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+}
+
+.contact-bottom p {
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 400px;
+}
+
+.contact-btn {
+    border: 1px solid white;
+    border-radius: 40px;
+    padding: 17px 28px;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.contact-btn:hover {
+    background: white;
+    color: var(--orange);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 0;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--gray);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--bg);
+        padding: 25px 5%;
+        flex-direction: column;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero h1 {
+        letter-spacing: -5px;
+    }
+
+    .about-grid,
+    .hobby-grid,
+    .dream-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-image {
+        height: 350px;
+    }
+
+    .hobby-image {
+        height: 320px;
+    }
+}
+
+@media(max-width: 480px) {
+    .hero {
+        padding: 85px 0 65px;
+    }
+
+    .hero-top {
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 66px;
+    }
+
+    .hero-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    section {
+        padding: 85px 0;
+    }
+
+    .section-heading h2 {
+        letter-spacing: -3px;
+    }
+
+    .contact h2 {
+        letter-spacing: -4px;
+    }
+
+    .contact-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="container nav">
+        <a href="#home" class="logo">CALVIN<span>.</span></a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#about">About Me</a>
+            <a href="#details">Personal Info</a>
+            <a href="#hobby">Hobby</a>
+            <a href="#dream">My Dream</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Open navigation menu">☰</button>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero container" id="home">
+
+    <div class="hero-top">
+        <span class="eyebrow">STUDENT / DREAMER / FUTURE CAPTAIN</span>
+        <span class="status">BASED IN INDONESIA — 2026</span>
+    </div>
+
+    <h1>
+        HELLO,<br>
+        I'M <span>CALVIN.</span>
+    </h1>
+
+    <div class="hero-bottom">
+        <p class="hero-description">
+            A cheerful and friendly person who loves helping others,
+            making new friends, and enjoying life.
+            Always learning, growing, and chasing my dreams.
+        </p>
+
+        <a href="#about" class="circle">
+            DISCOVER<br>MY STORY ↘
+        </a>
+    </div>
+
+</header>
+
+<!-- PROFILE PHOTO -->
+
+<div class="container profile-section">
+    <div class="profile-image">
+        <!-- GANTI profile.jpg DENGAN FOTO PILIHANMU -->
+        <img src="profile.jpg" alt="Calvin G Tanos">
+
+        <div class="image-caption">
+            CALVIN G TANOS — PERSONAL PORTFOLIO
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT ME -->
+
+<section id="about">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="section-number">01 — ABOUT ME</span>
+            <h2>Get to<br>know me.</h2>
+        </div>
+
+        <div class="about-grid reveal">
+
+            <div class="about-statement">
+                I believe in being <span>kind, positive,</span>
+                and making a difference in people's lives.
+            </div>
+
+            <div class="about-text">
+                <p>
+                    My name is Calvin G Tanos. I am someone with a
+                    kind heart who enjoys helping others and building
+                    friendships with many different people.
+                </p>
+
+                <p>
+                    I am known as a cheerful, friendly, and
+                    sociable person. I always try to bring positive
+                    energy to the people around me.
+                </p>
+
+                <p>
+                    I love helping people whenever they need support,
+                    without expecting anything in return. For me,
+                    kindness and friendship are important parts of life.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PERSONAL INFORMATION -->
+
+<section id="details">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="section-number">02 — PERSONAL INFORMATION</span>
+            <h2>My personal<br>details.</h2>
+        </div>
+
+        <div class="details-grid reveal">
+
+            <div class="detail">
+                <span>Full Name</span>
+                <strong>Calvin G Tanos</strong>
+            </div>
+
+            <div class="detail">
+                <span>Class</span>
+                <strong>11B1</strong>
+            </div>
+
+            <div class="detail">
+                <span>Place of Birth</span>
+                <strong>Bitung, Indonesia</strong>
+            </div>
+
+            <div class="detail">
+                <span>Date of Birth</span>
+                <strong>October 11, 2010</strong>
+            </div>
+
+            <div class="detail">
+                <span>Hobby</span>
+                <strong>Volleyball</strong>
+            </div>
+
+            <div class="detail">
+                <span>Dream Career</span>
+                <strong>Tanker Ship Captain</strong>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- PERSONALITY -->
+
+<section id="personality">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="section-number">03 — MY PERSONALITY</span>
+            <h2>What makes<br>me, me.</h2>
+        </div>
+
+        <div class="values-grid reveal">
+
+            <div class="value">
+                <span class="number">01 / KINDNESS</span>
+                <h3>A Kind Heart</h3>
+                <p>
+                    I enjoy helping others and making people feel
+                    supported. I believe even small acts of kindness
+                    can make a big difference.
+                </p>
+            </div>
+
+            <div class="value">
+                <span class="number">02 / POSITIVITY</span>
+                <h3>Positive Energy</h3>
+                <p>
+                    I am cheerful and friendly. I love meeting new
+                    people, making friends, and creating happy
+                    moments with others.
+                </p>
+            </div>
+
+            <div class="value">
+                <span class="number">03 / DETERMINATION</span>
+                <h3>Never Give Up</h3>
+                <p>
+                    I face challenges with courage and determination.
+                    I believe every difficulty is an opportunity
+                    to learn and become better.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- HOBBY -->
+
+<section id="hobby">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="section-number">04 — MY HOBBY</span>
+            <h2>Things I<br>love doing.</h2>
+        </div>
+
+        <div class="hobby-grid reveal">
+
+            <div class="hobby-image">
+                <!-- FOTO VOLLEYBALL ASLI DARI KODE AWAL -->
+                <img
+                    src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=1200&q=85"
+                    alt="Volleyball"
+                >
+            </div>
+
+            <div class="hobby-content">
+                <h3>Volleyball <span>is my passion.</span></h3>
+
+                <p>
+                    One of my favorite hobbies is playing volleyball.
+                    I enjoy the excitement of the game, the teamwork,
+                    and the opportunity to improve my skills.
+                </p>
+
+                <p>
+                    Volleyball teaches me the importance of
+                    communication, discipline, cooperation, and
+                    trusting the people around me.
+                </p>
+
+                <p>
+                    For me, it is more than just a sport.
+                    It is a way to stay active, have fun,
+                    and build strong friendships.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- MY DREAM -->
+
+<div class="dream" id="dream">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="section-number">05 — MY FUTURE DREAM</span>
+        </div>
+
+        <div class="dream-content reveal">
+
+            <h2>
+                MY DREAM<br>
+                IS TO SAIL<br>
+                <span>THE WORLD.</span>
+            </h2>
+
+            <div class="dream-text">
+
+                <p>
+                    I have a strong ambition to become a successful
+                    person and make my parents and family proud.
+                    One of my biggest dreams is to become a ship
+                    captain, especially a tanker ship captain.
+                </p>
+
+                <p>
+                    I want to work hard, continue my education in
+                    maritime studies, and build a successful career
+                    in the shipping industry.
+                </p>
+
+                <p>
+                    I understand that achieving this dream requires
+                    dedication, discipline, patience, courage,
+                    and continuous effort.
+                </p>
+
+                <p>
+                    I believe that with determination, prayer,
+                    hard work, and faith, I can achieve the future
+                    I have always dreamed of.
+                </p>
+
+                <span class="dream-label">
+                    FUTURE GOAL — TANKER SHIP CAPTAIN
+                </span>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MOTIVATION -->
+
+<section class="quote">
+    <div class="container reveal">
+
+        <div class="quote-mark">“</div>
+
+        <h2>
+            Every challenge is an opportunity
+            to grow, every dream is worth
+            fighting for, and every step
+            brings me closer to my future.
+        </h2>
+
+        <p>— CALVIN G TANOS</p>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <div class="container reveal">
+
+        <span class="eyebrow">06 — LET'S CONNECT</span>
+
+        <h2>
+            NICE TO<br>
+            <span>MEET YOU.</span>
+        </h2>
+
+        <div class="contact-bottom">
+
+            <p>
+                Thank you for taking the time to learn about me.
+                This is just the beginning of my journey.
+                I hope to keep growing, making memories,
+                and achieving my dreams.
+            </p>
+
+            <!-- GANTI EMAIL INI DENGAN EMAIL KAMU -->
+            <a href="mailto:your-email@example.com" class="contact-btn">
+                GET IN TOUCH ↗
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container footer">
+        <span>© 2026 CALVIN G TANOS</span>
+        <span>MADE WITH PURPOSE & PASSION.</span>
+        <a href="#home">BACK TO TOP ↑</a>
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+    });
+});
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
